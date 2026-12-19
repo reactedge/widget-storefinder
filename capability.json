@@ -1,7 +1,24 @@
 {
   "id": "storefinder",
   "widget": "storefinder",
-  "description": "",
+  "description": "Help visitors locate nearby stores using an interactive Google Map, postcode search and distance filtering, with store details and opening hours.",
+  "useCases": [
+    "Display all stores defined in the contract at their geographical locations on Google Maps.",
+    "Apply the initial map centre and zoom level defined in the contract.",
+    "Display each store's name and opening hours as defined in the contract.",
+    "Allow visitors to select a map marker to view the corresponding store's name and opening hours.",
+    "Allow visitors to search for stores by postcode within the country defined in the contract.",
+    "Allow visitors to select a search radius in miles for the UK or kilometres for other countries.",
+    "Centre the map on the geographical location corresponding to the searched postcode.",
+    "Display only stores within the selected search radius.",
+    "Order matching stores by proximity to the searched postcode.",
+    "Display the distance between each matching store and the searched postcode.",
+    "Update the map markers and store listing to reflect the same search results.",
+    "Indicate the number of matching stores.",
+    "Inform visitors when no stores are found within the selected radius.",
+    "Inform visitors when their postcode cannot be located.",
+    "Display translated interface labels when translations are provided in the contract."
+  ],
   "signals": {
     "consumes": [],
     "emits": []
