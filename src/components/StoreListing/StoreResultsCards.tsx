@@ -1,5 +1,5 @@
 import type {ResolvedStoreFinderConfig, StoreWithDistance} from "../../domain/store.types.ts";
-import {getUnitLabel} from "../../domain/storeSearch.service.ts";
+import {formatDistance} from "../../domain/storeSearch.service.ts";
 
 interface StoreResultsCardsProps {
     readonly stores: readonly StoreWithDistance[];
@@ -31,7 +31,7 @@ export function StoreResultsCards({ stores, config }: StoreResultsCardsProps) {
                         <p className="storeCard__line">{store.hours}</p>
                         {typeof store.distance === "number" && Number.isFinite(store.distance) && (
                             <p className="storeCard__distance">
-                                Distance: {store.distance.toFixed(1)} {getUnitLabel(config.data.country)}
+                                Distance: {formatDistance(store.distance, config.data.country)}
                             </p>
                         )}
                     </div>
