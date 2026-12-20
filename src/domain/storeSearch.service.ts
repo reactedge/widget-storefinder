@@ -72,7 +72,8 @@ export function getDistanceOptions(countryCode: string): DistanceOption[] {
     }));
 }
 
-export function getUnitLabel(countryCode: string) {
+export function formatDistance(distanceKm: number, countryCode: string): string {
     const isGb = countryCode.toLowerCase() === 'gb';
-    return isGb ? 'miles' : 'km';
+    const distance = isGb ? distanceKm * KM_TO_MI : distanceKm;
+    return `${distance.toFixed(1)} ${isGb ? 'miles' : 'km'}`;
 }
