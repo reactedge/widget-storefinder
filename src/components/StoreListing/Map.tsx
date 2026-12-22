@@ -11,10 +11,8 @@ interface StoreMapProps {
 
 export function StoreMap({ stores, currentCenter, config }: StoreMapProps) {
     const [selected, setSelected] = useState<Store | null>(null);
-    const apiKey = config.integrations.googleMaps?.apiKey
+    const apiKey = config.integrations.googleMaps.apiKey
     const {t} = useTranslationState()
-
-    if (apiKey === undefined) return null;
 
     return (
         <LoadScript googleMapsApiKey={apiKey}>

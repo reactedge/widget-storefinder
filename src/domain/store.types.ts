@@ -1,3 +1,5 @@
+import type {ResolvedWidgetConfig} from "../bootstrap/config/Config.ts";
+
 /* -------------------- */
 /* Widget Contract      */
 /* -------------------- */
@@ -55,11 +57,7 @@ export type TranslationsConfig = Record<string, string> | undefined;
 /* Resolved Config      */
 /* -------------------- */
 
-export interface ResolvedStoreFinderConfig {
-    readonly data: StoreFinderDataConfig;
-    readonly integrations: ReactEdgeRuntimeIntegrations;
-    readonly translations: TranslationsConfig
-}
+export type ResolvedStoreFinderConfig = ResolvedWidgetConfig;
 
 export type DistanceUnit = 'km' | 'mi';
 
