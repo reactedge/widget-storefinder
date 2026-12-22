@@ -4,7 +4,7 @@ import React, {useMemo, useState} from "react";
 import {MapSearch} from "../Model/MapSearch.ts";
 import {StoreResultsCards} from "./StoreListing/StoreResultsCards.tsx";
 import {StoreSearchService} from "../domain/storeSearch.service.ts";
-import type {ResolvedStoreFinderConfig, StoreWithDistance} from "../domain/store.types.ts";
+import type {ResolvedStoreFinderConfig, Store, StoreWithDistance} from "../domain/store.types.ts";
 import {useTranslationState} from "../state/Translation/useTranslationState.ts";
 
 type Props = {
@@ -13,7 +13,7 @@ type Props = {
 
 export function WidgetStoreFinder({config}: Props) {
     const mapSearch = React.useMemo(() => new MapSearch(), []);
-    const [listedStores, setListedStores] = useState(config.data.stores);
+    const [listedStores, setListedStores] = useState<readonly Store[]>(config.data.stores);
     const [currentCenter, setCurrentCenter] = useState(config.data.defaultCenter);
     const [error, setError] = useState<string | null>(null);
     const storeSearchService = useMemo(

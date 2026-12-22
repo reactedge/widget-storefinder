@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import type {RawWidgetConfig} from "./Config.ts";
 
 const CoordinateSchema = z.object({
     lat: z.number()
@@ -55,11 +54,7 @@ export const WidgetConfigSchema = z.object({
     }).strict(),
 
     integration: z.object({
-        requires: z.array(
-            z.enum([
-                'googleMaps'
-            ])
-        ).min(1)
+        requires: z.array(z.literal('googleMaps')).length(1)
     }).strict(),
 
     translations: TranslationsSchema
@@ -71,6 +66,6 @@ export type SchemaWidgetConfig =
 
 export function parseConfig(
     input: unknown
-): RawWidgetConfig {
+): SchemaWidgetConfig {
     return WidgetConfigSchema.parse(input);
 }
